@@ -394,7 +394,7 @@ GET /api/estudiantes/12/detalle
 
 - **Sin integridad referencial entre módulos** (por diseño del laboratorio): eliminar un estudiante no elimina ni bloquea sus inscripciones en el otro módulo. La consistencia queda en manos del Gateway/Inscripciones (validar antes de crear, o borrado lógico/eventos como mejora).
 - Borrado físico: no hay historial ni papelera.
-- Sin autenticación/autorización ni límite de peticiones (rate limiting).
+- El módulo no valida tokens por su cuenta: la autenticación (JWT) y la autorización por rol las hace el API Gateway, antes de reenviar la petición. En la nube el módulo no es accesible desde internet: solo lo alcanzan, por red privada, el Gateway y el módulo Inscripciones.
 - El filtro `name` no ignora tildes (`Gomez` no encuentra `Gómez`); se resolvería con la extensión `unaccent`.
 - El listado de documentos de un estudiante no está paginado (se asume un número pequeño).
 - Un solo contacto principal por estudiante (relación 1:1 pedida).
