@@ -10,6 +10,7 @@ const routes = require('./routes');
 const openapiSpec = require('./docs/openapi');
 const notFound = require('./middlewares/notFound');
 const errorHandler = require('./middlewares/errorHandler');
+const requestLog = require('./middlewares/requestLog');
 
 function createApp() {
   const app = express();
@@ -27,6 +28,9 @@ function createApp() {
     }),
   );
   app.use(cors({ origin: env.corsOrigins }));
+
+  // Datalake: una línea JSON por petición con el trace_id del Gateway (silenciado en pruebas)
+  if (!env.isTest) app.use(requestLog('estudiantes'));
 
   // Logging de cada petición HTTP (silenciado en pruebas)
   if (!env.isTest) {

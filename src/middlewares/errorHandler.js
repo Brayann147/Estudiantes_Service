@@ -31,6 +31,7 @@ function errorHandler(err, req, res, _next) {
   }
 
   const final = appError ?? Errors.internal();
+  if (res.locals) res.locals.errorType = final.code; // motivo de negocio para la línea del datalake (requestLog)
   res.status(final.status).json({
     error: { code: final.code, message: final.message, details: final.details },
   });
